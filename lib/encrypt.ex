@@ -46,7 +46,8 @@ defmodule Bonfire.Encrypt do
   end
 
   def clear_key_packages(actor_or_id, opts) do
-    with {:ok, user} <- Bonfire.Me.Users.by_username(actor_or_id) do
+    with users when not is_nil(users) <- Bonfire.Common.Extend.maybe_module(Bonfire.Me.Users),
+         {:ok, user} <- users.by_username(actor_or_id) do
       clear_key_packages(user, opts)
     else
       _ ->
@@ -80,6 +81,12 @@ defmodule Bonfire.Encrypt do
       iex> Bonfire.Messages.ap_publish_activity(subject, verb, message)
   """
   def ap_publish_activity(subject, verb, message) do
+    if messages = Bonfire.Common.Extend.maybe_module(Bonfire.Messages),
+      do: do_ap_publish_activity(messages, subject, verb, message),
+      else: {:error, :not_found}
+  end
+
+  defp do_ap_publish_activity(messages, subject, verb, message) do
     message =
       message
       |> repo().maybe_preload([
@@ -96,7 +103,7 @@ defmodule Bonfire.Encrypt do
       |> debug("message to federate")
 
     %{actor: actor, context: context, to: to, reply_to: reply_to, recipients: recipients} =
-      Bonfire.Messages.ap_publish_prepare_metadata(subject, verb, message)
+      messages.ap_publish_prepare_metadata(subject, verb, message)
 
     # TODO: determine object type
     object_type = if verb == :create, do: "PrivateMessage", else: err("TODO")
@@ -169,16 +176,24 @@ defmodule Bonfire.Encrypt do
     # Notify local recipients (the original message sender) via PubSub so SSE clients update delivery status
     thread_id = object_data["context"] || e(ap_activity, :data, "context", nil)
 
-    Bonfire.Federate.ActivityPub.AdapterUtils.all_activity_recipients(
-      e(ap_activity, :data, %{}),
-      object_data
-    )
-    |> Bonfire.Federate.ActivityPub.AdapterUtils.local_actor_ids()
-    |> Enum.each(fn {_ap_id, user} ->
-      if inbox_feed_id = Bonfire.Social.Feeds.my_feed_id(:inbox, user),
-        do:
-          Bonfire.Common.PubSub.broadcast(inbox_feed_id, {:new_message, %{thread_id: thread_id}})
-    end)
+    adapter_utils = Bonfire.Common.Extend.maybe_module(Bonfire.Federate.ActivityPub.AdapterUtils)
+    feeds = Bonfire.Common.Extend.maybe_module(Bonfire.Social.Feeds)
+
+    if adapter_utils && feeds do
+      adapter_utils.all_activity_recipients(
+        e(ap_activity, :data, %{}),
+        object_data
+      )
+      |> adapter_utils.local_actor_ids()
+      |> Enum.each(fn {_ap_id, user} ->
+        if inbox_feed_id = feeds.my_feed_id(:inbox, user),
+          do:
+            Bonfire.Common.PubSub.broadcast(
+              inbox_feed_id,
+              {:new_message, %{thread_id: thread_id}}
+            )
+      end)
+    end
 
     {:ok, :skipped}
   end
@@ -195,10 +210,13 @@ defmodule Bonfire.Encrypt do
     # reply_to_id = e(reply_to_ap_object, :pointer_id, nil)
 
     direct_recipients =
-      Bonfire.Federate.ActivityPub.AdapterUtils.all_known_recipient_characters(
-        activity_data,
-        object_data
-      )
+      if adapter_utils =
+           Bonfire.Common.Extend.maybe_module(Bonfire.Federate.ActivityPub.AdapterUtils) do
+        adapter_utils.all_known_recipient_characters(
+          activity_data,
+          object_data
+        )
+      end
       |> debug("direct_recipients")
 
     attrs = %{
@@ -222,6 +240,8 @@ defmodule Bonfire.Encrypt do
         do: [current_user: creator, from_c2s_activity: ap_activity],
         else: creator
 
-    Bonfire.Messages.send(opts, attrs)
+    if messages = Bonfire.Common.Extend.maybe_module(Bonfire.Messages),
+      do: messages.send(opts, attrs),
+      else: {:error, :not_found}
   end
 end
