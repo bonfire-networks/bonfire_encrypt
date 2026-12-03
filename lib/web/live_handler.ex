@@ -27,7 +27,7 @@ defmodule Bonfire.Encrypt.LiveHandler do
       ) do
     # presence meta must be updated from the "owner" process so we have to broadcast first
     # so that we can select the right user
-    Bonfire.Encrypt.PubSub.notify_unlocked!(id, user_id)
+    Bonfire.Encrypt.PubSub.notify_unlocked(id, user_id)
     {:noreply, socket}
   end
 

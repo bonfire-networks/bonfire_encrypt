@@ -17,7 +17,6 @@ defmodule Bonfire.Encrypt.Web.SecretFormLive do
       action="javascript:void(0);"
       method="post"
       class="relative"
-      id="secret-form"
       autocomplete="off"
       novalidate
       phx-hook="EncryptSecret"
@@ -29,7 +28,7 @@ defmodule Bonfire.Encrypt.Web.SecretFormLive do
       phx-change="validate"
       phx-submit="create" --%>
       <div class="overflow-hidden rounded-lg border shadow-sm  focus-within:ring-1 ">
-        <.label field={f[:content]} class="block text-xs font-medium  pt-2 px-2">
+        <.label for="cleartext" class="block text-xs font-medium  pt-2 px-2">
           Write your secret
         </.label>
         <div phx-update="ignore" id="cleartext-div-for-ignore">

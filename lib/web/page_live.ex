@@ -21,6 +21,13 @@ defmodule Bonfire.Encrypt.Web.PageLive do
           |> LiveHandler.assert_creator_key!(id, key)
           |> LiveHandler.assign_secret_metadata(secret)
           |> assign(special_action: nil)
+          |> assign(
+            onboarding_status: nil,
+            group_status: nil,
+            error: nil,
+            welcome_message: nil,
+            invite_link: nil
+          )
           #  |> detect_presence()
         }
 
@@ -38,6 +45,13 @@ defmodule Bonfire.Encrypt.Web.PageLive do
           |> assign(page_title: "Receiving Secret")
           |> LiveHandler.assign_secret_metadata(secret)
           |> assign(special_action: :decrypting)
+          |> assign(
+            onboarding_status: nil,
+            group_status: nil,
+            error: nil,
+            welcome_message: nil,
+            invite_link: nil
+          )
           #  |> detect_presence()
         }
 

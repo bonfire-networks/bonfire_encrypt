@@ -17,4 +17,11 @@ defmodule Bonfire.Encrypt.PubSub do
   def notify_expired(id) do
     Phoenix.PubSub.broadcast(@pubsub, Secret.topic(id), :expired)
   end
+
+  @doc """
+  Notifies PubSub topic for the secret that a user has been unlocked. All listeners receive it, but only that user should act on it.
+  """
+  def notify_unlocked(id, user_id) do
+    Phoenix.PubSub.broadcast(@pubsub, Secret.topic(id), {:unlocked, user_id})
+  end
 end
