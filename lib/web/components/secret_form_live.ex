@@ -1,7 +1,5 @@
 defmodule Bonfire.Encrypt.Web.SecretFormLive do
   use Phoenix.Component
-  import Phoenix.HTML.Form
-  alias Phoenix.LiveView.JS
   import Bonfire.UI.Common.CoreComponents
 
   def create(assigns) do

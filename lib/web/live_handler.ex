@@ -5,8 +5,6 @@ defmodule Bonfire.Encrypt.LiveHandler do
   # alias Bonfire.Encrypt.Web.{SecretFormComponent, ActiveUser}
   alias Bonfire.Encrypt.Secret
 
-  require Logger
-
   # Submit form data for secret creation
   def handle_event("create", attrs, socket) do
     secret = %Secret{id: id, creator_key: creator_key} = Bonfire.Encrypt.Secret.insert!(attrs)

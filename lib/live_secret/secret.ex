@@ -13,7 +13,6 @@ defmodule Bonfire.Encrypt.Secret do
   # import Untangle
 
   alias Bonfire.Encrypt.Secret
-  alias Bonfire.Encrypt.PubSub
   alias Bonfire.Common.Repo
 
   @maxcontentsize 4096

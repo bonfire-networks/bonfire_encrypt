@@ -4,7 +4,6 @@ defmodule Bonfire.Encrypt.Web.PageLive do
   alias Phoenix.LiveView.JS
   alias Bonfire.Encrypt.Secret
   alias Bonfire.Encrypt.LiveHandler
-  alias Bonfire.Encrypt.Web.SecretFormLive
 
   require Logger
 
