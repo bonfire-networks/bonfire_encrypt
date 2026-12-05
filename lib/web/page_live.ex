@@ -442,123 +442,128 @@ defmodule Bonfire.Encrypt.Web.PageLive do
     """
   end
 
-  defp action_panel(assigns) do
-    ~H"""
-    <div class="py-4"></div>
-    """
-  end
+  # TODO: unused, an empty spacer panel that no template renders
+  # defp action_panel(assigns) do
+  #   ~H"""
+  #   <div class="py-4"></div>
+  #   """
+  # end
 
-  defp action_item(assigns) do
-    ~H"""
-    <li class="col-span-1 rounded-lg shadow">
-      <div class="flex items-center justify-between w-full p-6 space-x-6">
-        <div class="flex-1">
-          <div class="flex items-center space-x-3">
-            <h3 class="text-sm font-medium truncate ">{@title}</h3>
-          </div>
-          <p class="mt-1 text-sm ">{@description}</p>
-        </div>
-      </div>
-      <div class="inline-flex items-center justify-center w-full pb-4">
-        <button
-          type="button"
-          class={"#{@action_class} inline-flex items-center justify-center rounded-md border border-transparent px-4 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm "<> if @action_enabled, do: "", else: "line-through"}
-          phx-click={if @action_enabled, do: @action_click}
-          disabled={not @action_enabled}
-        >
-          {@action_text}
-          <.action_icon :if={not is_nil(@action_icon)} has_text={true} id={@action_icon} />
-        </button>
-      </div>
-    </li>
-    """
-  end
+  # TODO: unused, a card with a title, description and action button that no template renders (action_icon was only used by it)
+  # defp action_item(assigns) do
+  #   ~H"""
+  #   <li class="col-span-1 rounded-lg shadow">
+  #     <div class="flex items-center justify-between w-full p-6 space-x-6">
+  #       <div class="flex-1">
+  #         <div class="flex items-center space-x-3">
+  #           <h3 class="text-sm font-medium truncate ">{@title}</h3>
+  #         </div>
+  #         <p class="mt-1 text-sm ">{@description}</p>
+  #       </div>
+  #     </div>
+  #     <div class="inline-flex items-center justify-center w-full pb-4">
+  #       <button
+  #         type="button"
+  #         class={"#{@action_class} inline-flex items-center justify-center rounded-md border border-transparent px-4 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm "<> if @action_enabled, do: "", else: "line-through"}
+  #         phx-click={if @action_enabled, do: @action_click}
+  #         disabled={not @action_enabled}
+  #       >
+  #         {@action_text}
+  #         <.action_icon :if={not is_nil(@action_icon)} has_text={true} id={@action_icon} />
+  #       </button>
+  #     </div>
+  #   </li>
+  #   """
+  # end
 
-  defp action_icon(assigns) do
-    ~H"""
-    <% margin_for_left_text = if @has_text, do: "ml-2", else: "-ml-1" %>
-    <%= case @id do %>
-      <% :fire -> %>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class={margin_for_left_text<>" -mr-1 w-5 h-5"}
-        >
-          <path
-            fill-rule="evenodd"
-            d="M13.5 4.938a7 7 0 11-9.006 1.737c.202-.257.59-.218.793.039.278.352.594.672.943.954.332.269.786-.049.773-.476a5.977 5.977 0 01.572-2.759 6.026 6.026 0 012.486-2.665c.247-.14.55-.016.677.238A6.967 6.967 0 0013.5 4.938zM14 12a4 4 0 01-4 4c-1.913 0-3.52-1.398-3.91-3.182-.093-.429.44-.643.814-.413a4.043 4.043 0 001.601.564c.303.038.531-.24.51-.544a5.975 5.975 0 011.315-4.192.447.447 0 01.431-.16A4.001 4.001 0 0114 12z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      <% :clipboard -> %>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class={margin_for_left_text<>" -mr-1 w-5 h-5"}
-        >
-          <path
-            fill-rule="evenodd"
-            d="M10.5 3A1.501 1.501 0 009 4.5h6A1.5 1.5 0 0013.5 3h-3zm-2.693.178A3 3 0 0110.5 1.5h3a3 3 0 012.694 1.678c.497.042.992.092 1.486.15 1.497.173 2.57 1.46 2.57 2.929V19.5a3 3 0 01-3 3H6.75a3 3 0 01-3-3V6.257c0-1.47 1.073-2.756 2.57-2.93.493-.057.989-.107 1.487-.15z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      <% :markdown -> %>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 208 128"
-          fill="currentColor"
-          class={margin_for_left_text<>" -mr-1 w-5 h-5"}
-        >
-          <path
-            fill-rule="evenodd"
-            d="M30 98V30h20l20 25 20-25h20v68H90V59L70 84 50 59v39zm125 0l-30-33h20V30h20v35h20z"
-          />
-        </svg>
-      <% :locked -> %>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class={margin_for_left_text<>" -mr-1 w-5 h-5"}
-        >
-          <path
-            fill-rule="evenodd"
-            d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      <% :unlocked -> %>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          class={margin_for_left_text<>" -mr-1 w-5 h-5"}
-        >
-          <path
-            fill-rule="evenodd"
-            d="M14.5 1A4.5 4.5 0 0010 5.5V9H3a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1.5V5.5a3 3 0 116 0v2.75a.75.75 0 001.5 0V5.5A4.5 4.5 0 0014.5 1z"
-            clip-rule="evenodd"
-          />
-        </svg>
-    <% end %>
-    """
-  end
+  # TODO: unused, icons (fire, clipboard, markdown, locked, unlocked) for action_item, which is itself unused
+  # defp action_icon(assigns) do
+  #   ~H"""
+  #   <% margin_for_left_text = if @has_text, do: "ml-2", else: "-ml-1" %>
+  #   <%= case @id do %>
+  #     <% :fire -> %>
+  #       <svg
+  #         xmlns="http://www.w3.org/2000/svg"
+  #         viewBox="0 0 20 20"
+  #         fill="currentColor"
+  #         class={margin_for_left_text<>" -mr-1 w-5 h-5"}
+  #       >
+  #         <path
+  #           fill-rule="evenodd"
+  #           d="M13.5 4.938a7 7 0 11-9.006 1.737c.202-.257.59-.218.793.039.278.352.594.672.943.954.332.269.786-.049.773-.476a5.977 5.977 0 01.572-2.759 6.026 6.026 0 012.486-2.665c.247-.14.55-.016.677.238A6.967 6.967 0 0013.5 4.938zM14 12a4 4 0 01-4 4c-1.913 0-3.52-1.398-3.91-3.182-.093-.429.44-.643.814-.413a4.043 4.043 0 001.601.564c.303.038.531-.24.51-.544a5.975 5.975 0 011.315-4.192.447.447 0 01.431-.16A4.001 4.001 0 0114 12z"
+  #           clip-rule="evenodd"
+  #         />
+  #       </svg>
+  #     <% :clipboard -> %>
+  #       <svg
+  #         xmlns="http://www.w3.org/2000/svg"
+  #         viewBox="0 0 20 20"
+  #         fill="currentColor"
+  #         class={margin_for_left_text<>" -mr-1 w-5 h-5"}
+  #       >
+  #         <path
+  #           fill-rule="evenodd"
+  #           d="M10.5 3A1.501 1.501 0 009 4.5h6A1.5 1.5 0 0013.5 3h-3zm-2.693.178A3 3 0 0110.5 1.5h3a3 3 0 012.694 1.678c.497.042.992.092 1.486.15 1.497.173 2.57 1.46 2.57 2.929V19.5a3 3 0 01-3 3H6.75a3 3 0 01-3-3V6.257c0-1.47 1.073-2.756 2.57-2.93.493-.057.989-.107 1.487-.15z"
+  #           clip-rule="evenodd"
+  #         />
+  #       </svg>
+  #     <% :markdown -> %>
+  #       <svg
+  #         xmlns="http://www.w3.org/2000/svg"
+  #         viewBox="0 0 208 128"
+  #         fill="currentColor"
+  #         class={margin_for_left_text<>" -mr-1 w-5 h-5"}
+  #       >
+  #         <path
+  #           fill-rule="evenodd"
+  #           d="M30 98V30h20l20 25 20-25h20v68H90V59L70 84 50 59v39zm125 0l-30-33h20V30h20v35h20z"
+  #         />
+  #       </svg>
+  #     <% :locked -> %>
+  #       <svg
+  #         xmlns="http://www.w3.org/2000/svg"
+  #         viewBox="0 0 20 20"
+  #         fill="currentColor"
+  #         class={margin_for_left_text<>" -mr-1 w-5 h-5"}
+  #       >
+  #         <path
+  #           fill-rule="evenodd"
+  #           d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+  #           clip-rule="evenodd"
+  #         />
+  #       </svg>
+  #     <% :unlocked -> %>
+  #       <svg
+  #         xmlns="http://www.w3.org/2000/svg"
+  #         viewBox="0 0 20 20"
+  #         fill="currentColor"
+  #         class={margin_for_left_text<>" -mr-1 w-5 h-5"}
+  #       >
+  #         <path
+  #           fill-rule="evenodd"
+  #           d="M14.5 1A4.5 4.5 0 0010 5.5V9H3a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1.5V5.5a3 3 0 116 0v2.75a.75.75 0 001.5 0V5.5A4.5 4.5 0 0014.5 1z"
+  #           clip-rule="evenodd"
+  #         />
+  #       </svg>
+  #   <% end %>
+  #   """
+  # end
 
-  defp section_header(assigns) do
-    ~H"""
-    <div class="px-4 pt-4 mx-auto max-w-7xl">
-      <h2 class="text-lg font-bold leading-tight tracking-tight ">
-        {if assigns[:inner_block], do: render_slot(@inner_block), else: nil}
-      </h2>
-    </div>
-    """
-  end
+  # TODO: unused, a heading wrapper that no template renders
+  # defp section_header(assigns) do
+  #   ~H"""
+  #   <div class="px-4 pt-4 mx-auto max-w-7xl">
+  #     <h2 class="text-lg font-bold leading-tight tracking-tight ">
+  #       {if assigns[:inner_block], do: render_slot(@inner_block), else: nil}
+  #     </h2>
+  #   </div>
+  #   """
+  # end
 
-  defp build_external_url(path) do
-    "#{base_url()}#{path}"
-  end
+  # TODO: unused, built an absolute URL from a path
+  # defp build_external_url(path) do
+  #   "#{base_url()}#{path}"
+  # end
 
   # defp handle_joins(socket, joins) do
   #   Enum.reduce(joins, socket, fn {user_id, %{metas: [active_user = %ActiveUser{} | _]}},
