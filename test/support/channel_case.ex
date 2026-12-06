@@ -17,8 +17,6 @@ defmodule Bonfire.Encrypt.ChannelCase do
 
   use ExUnit.CaseTemplate
 
-  import Bonfire.Encrypt
-
   using do
     quote do
       # Import conveniences for testing with channels

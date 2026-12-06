@@ -40,8 +40,6 @@ defmodule Bonfire.Encrypt.ConnCase do
   end
 
   setup tags do
-    import Bonfire.Encrypt
-
     Bonfire.Common.Test.Interactive.setup_test_repo(tags)
 
     {:ok, []}

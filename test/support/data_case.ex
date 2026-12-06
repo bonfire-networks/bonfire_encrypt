@@ -15,7 +15,6 @@ defmodule Bonfire.Encrypt.DataCase do
   """
 
   use ExUnit.CaseTemplate
-  import Bonfire.Encrypt
 
   using do
     quote do
