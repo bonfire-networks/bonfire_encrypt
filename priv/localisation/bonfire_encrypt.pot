@@ -1,0 +1,4 @@
+#: lib/encrypt.ex:116
+#, elixir-autogen, elixir-format
+msgid "This is an encrypted message. Please read it using a compatible app (supporting MLS end-to-end encryption)."
+msgstr ""
